@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Matrícula</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo-sistema">
+        <span class="icone-logo">GM</span>
+        <span>Gestão de Matrículas</span>
+    </div>
+    <span class="tipo-sistema">Nova Matrícula</span>
+</header>
+
+<main class="container">
+    <h1>Realizar Matrícula</h1>
+    <p>Selecione um aluno e um curso.</p>
+
+    <p th:if="${erro}" th:text="${erro}"
+       style="color: #b91c1c; font-weight: bold;"></p>
+
+    <form th:action="@{/matriculas/salvar}" method="post">
+
+        <label for="alunoId">Aluno:</label>
+        <select id="alunoId" name="alunoId" required>
+            <option value="">Selecione um aluno</option>
+            <option th:each="aluno : ${alunos}"
+                    th:value="${aluno.id}"
+                    th:text="${aluno.nome}">
+            </option>
+        </select>
+
+        <label for="cursoId">Curso:</label>
+        <select id="cursoId" name="cursoId" required>
+            <option value="">Selecione um curso</option>
+            <option th:each="curso : ${cursos}"
+                    th:value="${curso.id}"
+                    th:text="${curso.nome}">
+            </option>
+        </select>
+
+        <button type="submit">Confirmar matrícula</button>
+    </form>
+
+    <p><a th:href="@{/matriculas}">Voltar para matrículas</a></p>
+</main>
+
+</body>
+</html>

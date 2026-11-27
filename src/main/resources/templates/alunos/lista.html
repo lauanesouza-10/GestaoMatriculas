@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Alunos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="logo-sistema">
+            <span class="icone-logo">GM</span>
+            <span>Gestão de Matrículas</span>
+        </div>
+        <span class="tipo-sistema">Alunos Cadastrados</span>
+    </header>
+
+    <div class="container">
+
+        <h1>Alunos Cadastrados</h1>
+        <p>Consulte os alunos registrados no sistema.</p>
+
+        <p>
+            <a th:href="@{/alunos/novo}">+ Cadastrar novo aluno</a>
+        </p>
+
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Cidade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="aluno : ${alunos}">
+                    <td th:text="${aluno.id}"></td>
+                    <td th:text="${aluno.nome}"></td>
+                    <td th:text="${aluno.cpf}"></td>
+                    <td th:text="${aluno.email}"></td>
+                    <td th:text="${aluno.telefone}"></td>
+                    <td th:text="${aluno.cidade}"></td>
+                    
+
+
+<td>
+    <div class="acoes-aluno">
+
+        <a class="btn-editar"
+           th:href="@{/alunos/editar/{id}(id=${aluno.id})}">
+            Editar
+        </a>
+
+        <form th:action="@{/alunos/excluir/{id}(id=${aluno.id})}"
+              method="post"
+              onsubmit="return confirm('Deseja realmente excluir este aluno?');">
+
+            <button class="btn-excluir" type="submit">
+                Excluir
+            </button>
+
+        </form>
+
+    </div>
+</td>
+
+
+                    
+                </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${#lists.isEmpty(alunos)}">
+            Nenhum aluno cadastrado até o momento.
+        </p>
+
+        <p>
+            <a th:href="@{/}">Voltar ao início</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

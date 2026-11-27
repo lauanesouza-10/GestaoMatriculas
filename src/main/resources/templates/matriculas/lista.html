@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrículas Realizadas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo-sistema">
+        <span class="icone-logo">GM</span>
+        <span>Gestão de Matrículas</span>
+    </div>
+    <span class="tipo-sistema">Controle de Matrículas</span>
+</header>
+
+<main class="container">
+    <h1>Matrículas Realizadas</h1>
+    <p>Consulte as matrículas e seus status.</p>
+
+    <p th:if="${sucesso}" th:text="${sucesso}"
+       style="color: green; font-weight: bold;"></p>
+
+    <p>
+        <a th:href="@{/matriculas/novo}">
+            + Realizar nova matrícula
+        </a>
+    </p>
+
+    <div style="overflow-x: auto;">
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Aluno</th>
+                    <th>Curso</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="matricula : ${matriculas}">
+                    <td th:text="${matricula.id}"></td>
+                    <td th:text="${matricula.aluno.nome}"></td>
+                    <td th:text="${matricula.curso.nome}"></td>
+                    <td th:text="${matricula.dataMatricula}"></td>
+                    <td th:text="${matricula.status}"></td>
+
+                    <td>
+                        <form th:if="${matricula.status == 'ATIVA'}"
+                              th:action="@{/matriculas/cancelar/{id}(id=${matricula.id})}"
+                              method="post"
+                              onsubmit="return confirm('Cancelar esta matrícula?');">
+                            <button class="btn-excluir" type="submit">
+                                Cancelar matrícula
+                            </button>
+                        </form>
+
+                        <span th:if="${matricula.status == 'CANCELADA'}">
+                            Cancelada
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p th:if="${#lists.isEmpty(matriculas)}">
+        Nenhuma matrícula realizada até o momento.
+    </p>
+
+    <p><a th:href="@{/}">Voltar ao início</a></p>
+</main>
+
+</body>
+</html>
