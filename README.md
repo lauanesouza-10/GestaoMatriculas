@@ -1,4 +1,4 @@
-## Diagrama de Sequência
+## Sistema de Gestão de Matrículas
 
 ![Diagrama de Sequência](Diagrama%20de%20Sequ%C3%AAncia%20de%20Matr%C3%ADcula.png)
 
